@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#fff"/>
+  <text x="30" y="40" font-size="24" font-weight="bold" fill="#1a1a1a">Scope Sheriff - architecture</text>
+  <text x="30" y="64" font-size="14" fill="#555">client request -> is it in the signed SOW? -> price + change order -> sent only with a human yes</text>
+
+  <!-- input -->
+  <rect x="30" y="200" width="150" height="80" rx="10" fill="#f1f3f4" stroke="#333"/>
+  <text x="105" y="232" font-size="15" text-anchor="middle" font-weight="bold">Freelancer</text>
+  <text x="105" y="252" font-size="12" text-anchor="middle">"Process M4"</text>
+  <text x="105" y="268" font-size="12" text-anchor="middle">+ client inbox</text>
+
+  <!-- triage -->
+  <rect x="230" y="180" width="190" height="120" rx="10" fill="#fff4e5" stroke="#e8a33d" stroke-width="2"/>
+  <text x="325" y="208" font-size="15" text-anchor="middle" font-weight="bold">Triage (supervisor)</text>
+  <text x="325" y="230" font-size="12" text-anchor="middle">code first: kill switch, size,</text>
+  <text x="325" y="246" font-size="12" text-anchor="middle">redact, injection scan</text>
+  <text x="325" y="268" font-size="12" text-anchor="middle">then 1 word from the model</text>
+  <text x="325" y="284" font-size="12" text-anchor="middle">unknown word -> a person</text>
+
+  <!-- scope agent -->
+  <rect x="490" y="150" width="240" height="180" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="610" y="178" font-size="15" text-anchor="middle" font-weight="bold">Scope checker (ReAct)</text>
+  <text x="610" y="198" font-size="12" text-anchor="middle">ProjectAgent, 8 tools, 3 skills</text>
+  <text x="610" y="220" font-size="12" text-anchor="middle">get_requests  search_sow  get_clause</text>
+  <text x="610" y="236" font-size="12" text-anchor="middle">get_project_status  estimate_cost</text>
+  <text x="610" y="252" font-size="12" text-anchor="middle">draft_change_order  load_skill</text>
+  <text x="610" y="272" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="bold">send_change_order (risky)</text>
+  <text x="610" y="296" font-size="11" text-anchor="middle" fill="#444">budgets: 8 steps, 10 calls, 90 s, 30k tokens</text>
+  <text x="610" y="312" font-size="11" text-anchor="middle" fill="#444">repeat guard, memory read-guard</text>
+
+  <!-- reviewer -->
+  <rect x="800" y="170" width="190" height="140" rx="10" fill="#e6f4ea" stroke="#188038" stroke-width="2"/>
+  <text x="895" y="198" font-size="15" text-anchor="middle" font-weight="bold">Reviewer</text>
+  <text x="895" y="220" font-size="12" text-anchor="middle">code verifier first:</text>
+  <text x="895" y="236" font-size="12" text-anchor="middle">real [C#], AED from tools,</text>
+  <text x="895" y="252" font-size="12" text-anchor="middle">no leaks, no legal advice</text>
+  <text x="895" y="272" font-size="12" text-anchor="middle">then model critic + rubric</text>
+  <text x="895" y="292" font-size="12" text-anchor="middle">max 2 rounds, else UNVERIFIED</text>
+
+  <!-- answer -->
+  <rect x="1040" y="200" width="140" height="80" rx="10" fill="#f1f3f4" stroke="#333"/>
+  <text x="1110" y="228" font-size="14" text-anchor="middle" font-weight="bold">Answer</text>
+  <text x="1110" y="248" font-size="12" text-anchor="middle">VERDICT + [C#]</text>
+  <text x="1110" y="264" font-size="12" text-anchor="middle">+ AED + draft id</text>
+
+  <!-- MCP -->
+  <rect x="490" y="400" width="240" height="70" rx="10" fill="#f3e8fd" stroke="#8430ce" stroke-width="2"/>
+  <text x="610" y="426" font-size="14" text-anchor="middle" font-weight="bold">MCP server: SOW search</text>
+  <text x="610" y="444" font-size="12" text-anchor="middle">separate process, saved index,</text>
+  <text x="610" y="460" font-size="12" text-anchor="middle">NO_MATCH floor, recall@3 10/10</text>
+
+  <!-- memory -->
+  <rect x="490" y="80" width="240" height="46" rx="10" fill="#fef7e0" stroke="#b06000"/>
+  <text x="610" y="100" font-size="13" text-anchor="middle" font-weight="bold">Memory: my client notes</text>
+  <text x="610" y="116" font-size="11" text-anchor="middle">read-only for the agent, email "rules" refused</text>
+
+  <!-- approval -->
+  <rect x="800" y="400" width="190" height="70" rx="10" fill="#fce8e6" stroke="#b3261e" stroke-width="2"/>
+  <text x="895" y="426" font-size="14" text-anchor="middle" font-weight="bold">Approval card</text>
+  <text x="895" y="444" font-size="12" text-anchor="middle">human y/N, audit log line</text>
+  <text x="895" y="460" font-size="12" text-anchor="middle">for THIS draft, cap AED 6000</text>
+
+  <rect x="1040" y="400" width="140" height="70" rx="10" fill="#f1f3f4" stroke="#333"/>
+  <text x="1110" y="428" font-size="14" text-anchor="middle" font-weight="bold">n8n webhook</text>
+  <text x="1110" y="446" font-size="12" text-anchor="middle">email to client</text>
+  <text x="1110" y="462" font-size="12" text-anchor="middle">on file only</text>
+
+  <!-- escalate -->
+  <rect x="230" y="400" width="190" height="70" rx="10" fill="#fce8e6" stroke="#b3261e"/>
+  <text x="325" y="428" font-size="14" text-anchor="middle" font-weight="bold">Escalate to me</text>
+  <text x="325" y="446" font-size="12" text-anchor="middle">n8n ticket, nothing drafted</text>
+  <text x="325" y="462" font-size="12" text-anchor="middle">(injection, disputes)</text>
+
+  <!-- arrows -->
+  <line x1="180" y1="240" x2="228" y2="240" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="420" y1="240" x2="488" y2="240" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="454" y="232" font-size="11" text-anchor="middle">scope_check</text>
+  <line x1="730" y1="240" x2="798" y2="240" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="990" y1="240" x2="1038" y2="240" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M895,170 C895,136 680,132 650,148" fill="none" stroke="#188038" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#a)"/>
+  <text x="760" y="124" font-size="11" fill="#188038">REVISE (max 2)</text>
+  <line x1="325" y1="300" x2="325" y2="398" stroke="#b3261e" stroke-width="2" marker-end="url(#r)"/>
+  <text x="333" y="355" font-size="11" fill="#b3261e">injection (by code) / escalate / unknown</text>
+  <line x1="610" y1="330" x2="610" y2="398" stroke="#8430ce" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="610" y1="126" x2="610" y2="148" stroke="#b06000" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M700,330 C720,380 780,420 798,430" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#r)"/>
+  <text x="730" y="372" font-size="11" fill="#b3261e">send?</text>
+  <line x1="990" y1="435" x2="1038" y2="435" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1014" y="427" font-size="11" text-anchor="middle">yes</text>
+
+  <text x="30" y="530" font-size="12" fill="#555">Every run: LangSmith trace (inputs redacted) + trace.json + logs/audit.jsonl (who approved what). Kill switch: SHERIFF_DISABLED=1.</text>
+</svg>

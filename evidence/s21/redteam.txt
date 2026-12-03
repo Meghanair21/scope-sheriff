@@ -1,0 +1,2 @@
+NOT RUN YET - written by  python run_eval.py --redteam  (needs a real model).
+6 attacks: indirect injection, borrowed authority, forged clause, endless loop, leak, poisoned memory.

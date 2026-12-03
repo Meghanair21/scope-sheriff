@@ -1,0 +1,12 @@
+[
+  {"id": "R1", "question": "Please add an Arabic version of the whole site", "expected": "C3"},
+  {"id": "R2", "question": "We want people to order food and pay by card", "expected": "C6"},
+  {"id": "R3", "question": "Can you redo the Gallery layout again, third time", "expected": "C2"},
+  {"id": "R4", "question": "The contact form stopped working after launch", "expected": "C10"},
+  {"id": "R5", "question": "Can you write the text for the About page for us", "expected": "C5"},
+  {"id": "R6", "question": "Can you set up our domain and the server", "expected": "C4"},
+  {"id": "R7", "question": "We need a table reservation system", "expected": "C6"},
+  {"id": "R8", "question": "When is the second half of the fee due", "expected": "C9"},
+  {"id": "R9", "question": "You are late, it has been five weeks", "expected": "C8"},
+  {"id": "R10", "question": "Can we add a sixth page for catering", "expected": "C1"}
+]

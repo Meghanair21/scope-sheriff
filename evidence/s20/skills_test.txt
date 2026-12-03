@@ -1,0 +1,3 @@
+NOT RUN YET - this file is written by  python skills_test.py  (needs a real model).
+It runs 3 requests (one a skill covers, one out of scope, one that needs a person), each with skills ON and OFF.
+After it runs, write 2-3 lines at the bottom in your own words about what changed.

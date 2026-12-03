@@ -1,0 +1,9 @@
+# same core as the course repo
+python-dotenv
+requests
+openai
+groq
+langgraph
+langsmith
+# MCP server for the SOW (works with mcp 1.x or 2.x)
+mcp

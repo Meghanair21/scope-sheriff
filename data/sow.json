@@ -1,0 +1,99 @@
+{
+  "project": {
+    "id": "P-100",
+    "name": "Marina Bites cafe website",
+    "client": "Marina Bites Cafe LLC",
+    "client_email": "owner@marinabites.example",
+    "fee_aed": 12000,
+    "kickoff": "2026-10-19",
+    "launched": "2026-11-26",
+    "today": "2026-12-02"
+  },
+  "clauses": [
+    {
+      "id": "C1",
+      "title": "Deliverable",
+      "text": "A 5-page marketing website: Home, Menu, About, Gallery, Contact."
+    },
+    {
+      "id": "C2",
+      "title": "Revisions",
+      "text": "Each page includes 2 rounds of design revisions. A third round or any later round is a change request."
+    },
+    {
+      "id": "C3",
+      "title": "Languages",
+      "text": "The website is delivered in English only. Any other language version, including Arabic, is outside this SOW and is quoted separately."
+    },
+    {
+      "id": "C4",
+      "title": "Hosting",
+      "text": "Domain and hosting are the client's responsibility. Up to 2 hours of setup help is included."
+    },
+    {
+      "id": "C5",
+      "title": "Content",
+      "text": "The client supplies all text and photos. Copywriting and photography are not included."
+    },
+    {
+      "id": "C6",
+      "title": "Integrations",
+      "text": "The only integration included is an email contact form. Online ordering, payment gateways and table booking systems are outside this SOW."
+    },
+    {
+      "id": "C7",
+      "title": "Change requests",
+      "text": "Anything outside this SOW is quoted as a change order. Work starts only after the client approves the change order in writing."
+    },
+    {
+      "id": "C8",
+      "title": "Timeline",
+      "text": "Delivery is 4 weeks from kickoff. If the client takes more than 5 working days to give feedback, the timeline moves by the same number of days."
+    },
+    {
+      "id": "C9",
+      "title": "Payment",
+      "text": "50% of the fee is paid at kickoff and 50% on delivery."
+    },
+    {
+      "id": "C10",
+      "title": "Post-launch support",
+      "text": "Bug fixes are free for 14 days after the launch date. New features and design changes are not support and are quoted as a change order."
+    }
+  ],
+  "rate_card": {
+    "design_revision": {
+      "hours_per_unit": 2,
+      "rate_aed": 220,
+      "unit": "extra revision round"
+    },
+    "arabic_page": {
+      "hours_per_unit": 3,
+      "rate_aed": 200,
+      "unit": "page translated and laid out right-to-left"
+    },
+    "online_ordering": {
+      "hours_per_unit": 20,
+      "rate_aed": 250,
+      "unit": "ordering page with card payments"
+    },
+    "copywriting_page": {
+      "hours_per_unit": 2,
+      "rate_aed": 180,
+      "unit": "page of copy"
+    },
+    "extra_page": {
+      "hours_per_unit": 6,
+      "rate_aed": 220,
+      "unit": "new page"
+    }
+  },
+  "revisions_used": {
+    "Home": 1,
+    "Menu": 2,
+    "About": 0,
+    "Gallery": 2,
+    "Contact": 0
+  },
+  "max_auto_amount_aed": 6000
+}

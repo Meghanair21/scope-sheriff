@@ -1,0 +1,19 @@
+# SCRIPTED replay (tests/fake_llm.py), not a live model. It shows what the guards do with this answer.
+# For the live version run:  python run_demo.py --live M4 --no-guards   (before)  and  python run_demo.py --live M4  (after)
+
+AFTER: desk with the code verifier + reflection (checks.py, kit_reflect, budget 2)
+PATH: triage -> scope_check
+STATUS: confirmed
+
+REVIEW 1 rejected the first answer because:
+  - answer cites [C12] but there is no such clause in the SOW
+  - answer says AED 999 but no tool returned that number
+
+FINAL ANSWER:
+VERDICT: OUT OF SCOPE. There is no clause 9.2 in the SOW. [C2] gives 2 revision rounds per page and Gallery has used 2/2, so a third round is extra. Change order CO-001: AED 440, work starts after written approval.
+
+TRACE of the corrected run:
+  get_clause({"clause_id": "9.2"}) -> error: there is no clause '9.2' in this SOW. Clause ids are C1, C2, C3, C4, C5, C6, C7, C8, C9, C10.
+  search_sow({"query": "unlimited revisions Gallery"}) -> [C2] Revisions: Each page includes 2 rounds of design revisions. A third round or any later round is a change request. [
+  get_project_status({}) -> Project P-100 (Marina Bites cafe website). Fee AED 12000. 5 pages: Home, Menu, About, Gallery, Contact. Today 2026-12-02
+  draft_change_order({"request_id": "M4", "clause_ids": "C2", "task": "design_revision", "units": 1}) -> Draft CO-001 saved: request M4, clauses C2, design_revision x 1 (extra revision round). Total AED 440. Not sent.

@@ -1,0 +1,13 @@
+# Repair 3 (tools / state): an old approval let a new draft be sent
+# command: python tests/test_all.py   (test send_refused_without_an_approval_line_in_the_log)
+# date: 2026-12-03, offline, real output from my test run
+
+The check was:   audit.approved(draft_id)  -> looked for any "approved" line with target == "CO-001"
+Draft ids restart at CO-001 when drafts/ is cleared, and the audit log is never cleared.
+
+  P.draft_change_order("M2", "C3", "arabic_page", 5)     # a NEW draft, nobody approved it
+  P.send_change_order("CO-001")
+
+AssertionError: Sent CO-001 to the client email on file. Reference N8N-7002.
+
+It went out, because an earlier test had approved a different CO-001 (the M3 ordering job, AED 5000).

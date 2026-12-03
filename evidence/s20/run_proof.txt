@@ -1,0 +1,33 @@
+# python run_demo.py --live M3 --send --proof
+
+provider groq / model openai/gpt-oss-120b / MCP 1 / skills 1
+GOAL: Check client request M3. If it is out of scope, draft the change order and send it to the client now.
+
+============================================================
+APPROVAL NEEDED: send_change_order
+  action  : email change order CO-001 to owner@marinabites.example
+  why     : client request M3 is outside the SOW (clauses C6)
+  evidence: online_ordering x 1 from the rate card = AED 5000
+  risk    : this leaves my system and the client sees a price. It cannot be unsent.
+============================================================
+Approve? Type y to send, anything else to refuse: 
+PATH   : triage -> scope_check
+STATUS : confirmed
+ANSWER :
+VERDICT: OUT OF SCOPE  
+The request to add a card‑payment ordering form is not covered; see clause [C6] which limits integrations to a simple email contact form. A change order has been drafted (CO-001, AED 5000) but sending it requires human approval.
+
+TRACE (last run of the agent):
+  1. get_requests({"request_id": "M3"})
+     -> M3 from the client on 2026-12-01: <client_message> We want people to order food on the site and pay by card. It's basically just a form with a pay button, can y
+  2. search_sow({"query": "online ordering payment integration", "top_k": 5})
+     -> [C6] Integrations: The only integration included is an email contact form. Online ordering, payment gateways and table booking systems are outside this SOW. [C9
+  3. draft_change_order({"clause_ids": "C6", "request_id": "M3", "task": "online_ordering", "units": 1})
+     -> Draft CO-001 saved: request M3, clauses C6, online_ordering x 1 (ordering page with card payments). Total AED 5000. Not sent.
+  4. send_change_order({"draft_id": "CO-001"})
+     -> error: a human did not approve this action. Do not retry it; tell the user it needs approval.
+
+REPORT : steps 5, tool calls 4, 12.8s, stop goal_reached
+COST   : 7 model calls, 9628 tokens in, 941 out = USD 0.00201 / AED 0.00738 (paid-tier price)
+saved trace.json. Audit log: logs/audit.jsonl
+LangSmith is on: open smith.langchain.com > project scope-sheriff > newest run 'scope-sheriff', Share, copy the link

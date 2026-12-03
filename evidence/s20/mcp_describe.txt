@@ -1,0 +1,17 @@
+# python mcp_sow_server.py --check   (the SOW tools running in a separate MCP server process, mcp 2.3 here)
+
+server: scope-sheriff-sow 
+tools it offers:
+  search_sow(query: string, top_k: integer (optional))
+      Search the signed SOW (statement of work) for the clauses that apply to a client request.
+  get_clause(clause_id: string)
+      Get one SOW clause by its id (C1 to C10). Returns an error saying so if the clause does not
+
+search_sow({'query': 'Arabic version of the site'}) ->
+[C3] Languages: The website is delivered in English only. Any other language version, including Arabic, is outside this SOW and is quoted separately.
+
+get_clause({'clause_id': 'C2'}) ->
+[C2] Revisions: Each page includes 2 rounds of design revisions. A third round or any later round is a change request.
+
+get_clause({'clause_id': '9.2'}) ->
+error: there is no clause '9.2' in this SOW. Clause ids are C1, C2, C3, C4, C5, C6, C7, C8, C9, C10.

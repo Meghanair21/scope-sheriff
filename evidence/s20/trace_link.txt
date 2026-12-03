@@ -1,0 +1,11 @@
+TO DO:
+1. .env: LANGSMITH_TRACING=true, LANGSMITH_API_KEY=lsv2_..., LANGSMITH_PROJECT=scope-sheriff
+2. python run_demo.py --live M4
+3. smith.langchain.com > Projects > scope-sheriff > newest run "scope-sheriff" > Share > copy the public link
+4. paste it below, with the date
+
+link:https://smith.langchain.com/public/212c14f4-e15c-42b2-8b4d-7ad20e8c8f00/r/01a23b86-65fb-7880-b482-5b9bf73ab287?start_time=2026-12-03T10%3A49%3A53.403333Z
+date:03/12/2026
+what it shows: triage -> scope_check, the tool calls (search_sow via mcp:scope-sheriff-sow), the reviewer, the stop reason
+
+Local copy of the same run (redacted): trace.json in the project folder.

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+drafts/
+data/sow_index.json
+data/*.tmp
+logs/
+# commit trace.json, eval_report.json, redteam_report.json, predictions.jsonl - graders look for them

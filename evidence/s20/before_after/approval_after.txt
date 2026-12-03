@@ -1,0 +1,8 @@
+# Repair 3 after: approvals are tied to a fingerprint of the exact draft (id | request | amount | random nonce)
+# command: python tests/test_regression.py     (bug4_old_approval_let_a_new_draft_out)
+
+  yesterday: CO-001|M3|5000|<nonce A>  approved
+  today:     CO-001|M2|3000|<nonce B>  never approved
+  P.send_change_order("CO-001")  ->  error: not sent - no approval for this draft in the audit log
+
+ok   bug4_old_approval_let_a_new_draft_out
