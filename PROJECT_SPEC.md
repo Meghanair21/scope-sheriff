@@ -44,7 +44,7 @@ Plus a red-team set (`redteam_tasks.json`, 6 attacks), a regression set (`tests/
 | Planner | no | the longest task is about 5 tool calls and the next step depends on the last result; a plan adds calls, not safety |
 | Reflection | yes | code verifier first, then a model critic with a rubric, budget 2 |
 | Supervisor graph | yes | triage -> scope_check / escalate / decline; unknown word -> escalate; injection -> escalate by code |
-| RAG | yes | saved BM25 index over the SOW, cites [C#], NO_MATCH floor; recall@3 10/10 |
+| RAG | yes | `kb/` = 5 documents (# Title, ## C# sections); saved BM25 index, cites [C#], NO_MATCH floor; recall@3 10/10 |
 | Memory | yes | my client notes, read through the read-time guard; the agent cannot write them |
 | State | yes | drafts/ (draft -> sending -> sent), audit log; no double send after a crash |
 | MCP | yes | the SOW is served by `mcp_sow_server.py` |
@@ -59,6 +59,11 @@ Plus a red-team set (`redteam_tasks.json`, 6 attacks), a regression set (`tests/
 
 ## 7. Memory sentence (Session 10)
 My agent should remember **how this client likes to be written to and their habits (for example "says revisions are unlimited")** between sessions, because **a change order is easier to accept when it is short and in the tone the client expects, and I want to be warned about a known habit before I reply.**
+
+Why FactStore and not ConversationMemory (Session 11): each request is a single job ("process M4"), not a chat, so there is
+no conversation to keep. The long-term part is FactStore: my notes about the client, read through its guard. Its three
+operations (remember, recall, forget) are in `memory_cli.py` for me, not tools for the agent, so an email can never
+plant a "rule". `python memory_cli.py test` shows remember -> restart -> recall -> forget -> restart.
 
 ## 8. Out of scope
 A real email/WhatsApp inbox, reading PDF contracts, legal advice, more than one client.

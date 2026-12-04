@@ -1,7 +1,9 @@
 """
 retrieval.py - search over the signed SOW (Module 4/5 pattern, sized for a contract).
 
-Chunks: one per clause, each keeps its id and "Title > Section" source, so every answer can cite [C#].
+Knowledge base: kb/ holds 5 markdown documents (# Title, ## C# Section), the signed SOW split by topic.
+Chunks: one per ## section (Title > Section chunker), each keeps its clause id and "file > Title > Section"
+        source, so every answer can cite [C#]. data/sow.json keeps the same clauses for the citation check.
 Index:  BM25 keyword scores + a small synonym list (clients say "Arabic", the contract says "languages").
         Saved to data/sow_index.json and rebuilt only when sow.json changes.
 Floor:  MIN_SCORE. Below it the search says NO_MATCH, so the agent says it does not know
@@ -21,6 +23,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOW_PATH = os.path.join(HERE, "data", "sow.json")
+KB_DIR = os.path.join(HERE, "kb")            # 5 documents, # Title + ## C# sections (Session 13)
 INDEX_PATH = os.path.join(HERE, "data", "sow_index.json")
 MIN_SCORE = 1.0
 
@@ -60,14 +63,41 @@ def expand(query_words):
     return out
 
 
+def kb_files():
+    return sorted(os.path.join(KB_DIR, f) for f in os.listdir(KB_DIR) if f.endswith(".md")) if os.path.isdir(KB_DIR) else []
+
+
 def load_chunks():
+    """Title > Section chunker (Session 13): one chunk per '## C# Name' section of each kb/*.md document.
+    The clause id in the heading is what the agent cites. Falls back to data/sow.json if kb/ is missing."""
+    chunks = []
+    for path in kb_files():
+        doc_title, section = "", None
+        for line in open(path, encoding="utf-8").read().splitlines():
+            if line.startswith("# "):
+                doc_title = line[2:].strip()
+            elif line.startswith("## "):
+                head = line[3:].strip()
+                m = re.match(r"(C\d+)\s+(.*)", head)
+                section = {"id": m.group(1), "title": m.group(2), "text": "",
+                           "source": "kb/%s > %s > %s" % (os.path.basename(path), doc_title, m.group(2))} if m else None
+                if section:
+                    chunks.append(section)
+            elif section is not None and line.strip():
+                section["text"] = (section["text"] + " " + line.strip()).strip()
+    if chunks:
+        return sorted(chunks, key=lambda c: int(c["id"][1:]))
     sow = json.load(open(SOW_PATH, encoding="utf-8"))
     return [{"id": c["id"], "title": c["title"], "text": c["text"],
              "source": "sow.json > %s > %s" % (c["id"], c["title"])} for c in sow["clauses"]]
 
 
 def _sow_hash():
-    return hashlib.sha1(open(SOW_PATH, "rb").read()).hexdigest()[:12]
+    """Changes when any kb/ document (or sow.json) changes, so the saved index is rebuilt."""
+    h = hashlib.sha1()
+    for path in kb_files() + [SOW_PATH]:
+        h.update(open(path, "rb").read())
+    return h.hexdigest()[:12]
 
 
 def build_index(path=INDEX_PATH):

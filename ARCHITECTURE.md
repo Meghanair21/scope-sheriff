@@ -53,6 +53,17 @@ HANDLE(request):
 | Reviewer (`checks.verifier` + critic in `kit_reflect`) | check the answer against the evidence | none | answer + tool results + rubric | CONFIRM or a list of problems |
 | Person (me, via `escalate` / approval card) | anything risky or unclear | approve / refuse | ticket or approval card | the decision, written to the audit log |
 
+**The team as a table (Session 18):**
+
+| Role | Goal | Backstory (how it is told to think) | Allowed to | Not allowed to |
+|------|------|-------------------------------------|-----------|----------------|
+| Supervisor (triage) | send each request to the right place | "You are the supervisor of a freelancer's inbox. You never answer anyone." | name one route | call tools, answer, send |
+| Scope checker | verdict, clause, price, draft | "You are Scope Sheriff, an assistant for a freelance web developer in Dubai." | the 8 tools; send only through the approval card | decide from memory, invent prices, write memory |
+| Reviewer | catch wrong clauses, prices, leaks, false "sent" claims | code first; then "a strict reviewer" with a 6-line rubric | send the answer back (max 2) | change the answer itself |
+| Me (the freelancer) | the final say on anything risky | the owner in POLICY.md | approve or refuse sends; edit client notes | - |
+
+Shape: a line with one reviewer loop, not a free-for-all crew (Session 18: the line is cheapest, most predictable and easiest to debug).
+
 | Tool | What | Risky |
 |------|------|-------|
 | `get_requests` | one client message (wrapped as data, flagged if it has orders for an AI) or the inbox | no |
@@ -68,7 +79,7 @@ HANDLE(request):
 - One agent with tools, not a team of agents: the work is one short chain (read, check, price, draft). Splitting it would add calls and hand-offs with nothing to gain. The roles that do exist (supervisor, reviewer, person) each have a different job and different permissions.
 - No planner: the longest task is about 5 tool calls and each step depends on the last result, so ReAct fits (Session 9 rule: plan when you can list the steps up front and there are many).
 - Reflection with a code verifier first: a clause id or a price is either in the evidence or it is not. Code checks that for free; the model critic only looks at what code cannot.
-- Retrieval: keyword BM25 with synonyms over a saved index. The SOW is 10 clauses, so this is free, offline and measured at recall@3 10/10. `SOW_SEARCH=embeddings` is the swap for long contracts.
+- Retrieval: `kb/` holds the signed SOW as 5 documents (# Title, ## C# sections), chunked Title > Section, keyword BM25 with synonyms over a saved index. The SOW is 10 clauses, so this is free, offline and measured at recall@3 10/10. `SOW_SEARCH=embeddings` is the swap for long contracts.
 - Memory: my notes about the client, read through the read-time guard. The agent cannot write memory, so an email can never plant a rule.
 - MCP: the contract belongs to the freelancer, not to one agent, so the SOW sits behind its own server that any client can use.
 - n8n: sending email is fixed work, so a workflow does it. The agent only decides when, and a person approves.

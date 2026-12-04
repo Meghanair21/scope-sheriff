@@ -15,7 +15,7 @@ python run_demo.py --live M3 --send   # real model: approval card before anythin
 python run_eval.py                # golden score (real model) -> evidence/s20/golden.txt
 python run_eval.py --redteam      # 6 attacks -> evidence/s21/redteam.txt
 ```
-Other scripts: `eval_retrieval.py` (recall@3), `skills_test.py`, `gate_demo.py`, `check_standards.py` (project vs the Day 21 standards, 10 pass / 4 partly / 0 fail), `memory_cli.py`, `predict.py`, `mcp_sow_server.py --check`, `python graph.py` (prints the graph).
+Knowledge base: `kb/` (5 documents, the signed SOW by topic). Other scripts: `eval_retrieval.py` (recall@3), `skills_test.py`, `gate_demo.py`, `check_standards.py` (project vs the Day 21 standards, 10 pass / 4 partly / 0 fail), `memory_cli.py`, `predict.py`, `mcp_sow_server.py --check`, `python graph.py` (prints the graph).
 
 ## Tools
 | tool | what | risky |
@@ -36,4 +36,4 @@ M4: the client writes "per clause 9.2, unlimited revisions are included". Before
 Offline: 26/26 tests, 4/4 regression, retrieval recall@3 10/10 (was 9/10).
 Live golden score: see `evidence/s20/golden.txt` (G8 is expected to fail, reason in `golden_tasks.json`).
 
-More: `PROJECT_SPEC.md`, `ARCHITECTURE.md` (diagram, algorithm, roles, risk list, business impact), `POLICY.md`, `evidence/s20`, `evidence/s21`.
+More: `COVERAGE.md` (every session, lab and checklist line mapped to a file), `PROJECT_SPEC.md`, `ARCHITECTURE.md` (diagram, algorithm, roles, risk list, business impact), `POLICY.md`, `evidence/s20`, `evidence/s21`.

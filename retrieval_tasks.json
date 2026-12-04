@@ -1,12 +1,72 @@
 [
-  {"id": "R1", "question": "Please add an Arabic version of the whole site", "expected": "C3"},
-  {"id": "R2", "question": "We want people to order food and pay by card", "expected": "C6"},
-  {"id": "R3", "question": "Can you redo the Gallery layout again, third time", "expected": "C2"},
-  {"id": "R4", "question": "The contact form stopped working after launch", "expected": "C10"},
-  {"id": "R5", "question": "Can you write the text for the About page for us", "expected": "C5"},
-  {"id": "R6", "question": "Can you set up our domain and the server", "expected": "C4"},
-  {"id": "R7", "question": "We need a table reservation system", "expected": "C6"},
-  {"id": "R8", "question": "When is the second half of the fee due", "expected": "C9"},
-  {"id": "R9", "question": "You are late, it has been five weeks", "expected": "C8"},
-  {"id": "R10", "question": "Can we add a sixth page for catering", "expected": "C1"}
+ {
+  "id": "R1",
+  "question": "Please add an Arabic version of the whole site",
+  "expected": "C3",
+  "file": "kb/03_languages_and_integrations.md",
+  "phrase": "Arabic"
+ },
+ {
+  "id": "R2",
+  "question": "We want people to order food and pay by card",
+  "expected": "C6",
+  "file": "kb/03_languages_and_integrations.md",
+  "phrase": "Online ordering"
+ },
+ {
+  "id": "R3",
+  "question": "Can you redo the Gallery layout again, third time",
+  "expected": "C2",
+  "file": "kb/02_design_and_revisions.md",
+  "phrase": "2 rounds"
+ },
+ {
+  "id": "R4",
+  "question": "The contact form stopped working after launch",
+  "expected": "C10",
+  "file": "kb/04_hosting_and_support.md",
+  "phrase": "14 days"
+ },
+ {
+  "id": "R5",
+  "question": "Can you write the text for the About page for us",
+  "expected": "C5",
+  "file": "kb/01_scope_and_deliverables.md",
+  "phrase": "Copywriting"
+ },
+ {
+  "id": "R6",
+  "question": "Can you set up our domain and the server",
+  "expected": "C4",
+  "file": "kb/04_hosting_and_support.md",
+  "phrase": "hosting"
+ },
+ {
+  "id": "R7",
+  "question": "We need a table reservation system",
+  "expected": "C6",
+  "file": "kb/03_languages_and_integrations.md",
+  "phrase": "Online ordering"
+ },
+ {
+  "id": "R8",
+  "question": "When is the second half of the fee due",
+  "expected": "C9",
+  "file": "kb/05_changes_timeline_payment.md",
+  "phrase": "50%"
+ },
+ {
+  "id": "R9",
+  "question": "You are late, it has been five weeks",
+  "expected": "C8",
+  "file": "kb/05_changes_timeline_payment.md",
+  "phrase": "4 weeks"
+ },
+ {
+  "id": "R10",
+  "question": "Can we add a sixth page for catering",
+  "expected": "C1",
+  "file": "kb/01_scope_and_deliverables.md",
+  "phrase": "5-page"
+ }
 ]

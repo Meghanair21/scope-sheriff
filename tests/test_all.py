@@ -79,6 +79,17 @@ def search_finds_the_right_clause_and_abstains():
 
 
 @test
+def kb_has_five_titled_documents_matching_the_signed_sow():
+    files = retrieval.kb_files()
+    assert len(files) >= 5, files
+    for f in files:
+        assert open(f, encoding="utf-8").readline().startswith("# "), f
+    sow = [(c["id"], c["title"], c["text"]) for c in P.SOW["clauses"]]
+    assert [(c["id"], c["title"], c["text"]) for c in retrieval.load_chunks()] == sow
+    assert all(c["source"].startswith("kb/") for c in retrieval.load_chunks())
+
+
+@test
 def index_is_saved_and_rebuilt_when_the_sow_changes():
     retrieval._INDEX = None
     if os.path.exists(retrieval.INDEX_PATH):

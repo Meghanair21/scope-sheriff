@@ -1,14 +1,14 @@
 # python eval_retrieval.py
 BEFORE: plain word overlap, no synonyms
 ------------------------------------------------------------------------------------------
-R1   Please add an Arabic version of the whole site     want C3   got C3               HIT
-R2   We want people to order food and pay by card       want C6   got C7,C10           MISS
-R3   Can you redo the Gallery layout again, third time  want C2   got C1,C2            HIT
-R4   The contact form stopped working after launch      want C10  got C6,C10,C1        HIT
-R5   Can you write the text for the About page for us   want C5   got C1,C2,C5         HIT
-R6   Can you set up our domain and the server           want C4   got C4               HIT
-R7   We need a table reservation system                 want C6   got C6               HIT
-R8   When is the second half of the fee due             want C9   got C9               HIT
-R9   You are late, it has been five weeks               want C8   got C8               HIT
-R10  Can we add a sixth page for catering               want C1   got C1,C2            HIT
+R1   Please add an Arabic version of the whole site     want C3   (03_languages_and_integrations.md) got C3               HIT
+R2   We want people to order food and pay by card       want C6   (03_languages_and_integrations.md) got C7,C10           MISS
+R3   Can you redo the Gallery layout again, third time  want C2   (02_design_and_revisions.md) got C1,C2            HIT
+R4   The contact form stopped working after launch      want C10  (04_hosting_and_support.md) got C6,C10,C1        HIT
+R5   Can you write the text for the About page for us   want C5   (01_scope_and_deliverables.md) got C1,C2,C5         HIT
+R6   Can you set up our domain and the server           want C4   (04_hosting_and_support.md) got C4               HIT
+R7   We need a table reservation system                 want C6   (03_languages_and_integrations.md) got C6               HIT
+R8   When is the second half of the fee due             want C9   (05_changes_timeline_payment.md) got C9               HIT
+R9   You are late, it has been five weeks               want C8   (05_changes_timeline_payment.md) got C8               HIT
+R10  Can we add a sixth page for catering               want C1   (01_scope_and_deliverables.md) got C1,C2            HIT
 recall@1 = 6/10   recall@3 = 9/10

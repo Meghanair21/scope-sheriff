@@ -12,6 +12,18 @@ Honest note: my guesses were based on example guesses Claude gave me from my ear
 | 2 | M6 contact form bug | 5 steps; load_skill, get_requests, get_project_status, search_sow; goal_reached | 5 steps; load_skill, get_requests, **search_sow, get_project_status**; goal_reached | 2/3 | nothing fixes the order, so it looked up the rule (SOW) before the facts (launch date); same answer |
 | 3 | M4 fake clause 9.2 | 7 steps; load_skill, get_requests, get_clause, get_project_status, search_sow, estimate_cost | **5 steps; get_requests, get_clause, get_project_status, estimate_cost** (no load_skill, no search_sow) | 1/3 | the CHECKED BY CODE note under the message already said what to check, so it skipped the skill and the search. Without search_sow no tool returned [C2]; in the full desk my verifier would send that back, which is why the verifier matters |
 
+## 1b. One multi-step ReAct trace, written out by hand (Session 8)
+Goal: "Process client request M2." Tools from my live run on 3 Dec (`predict.py M2`); the thoughts are my own words for why each step happens.
+
+| Step | Thought | Action | Observation |
+|------|---------|--------|-------------|
+| 1 | This is a scope question, so I should load the steps for it | `load_skill("scope-check")` | the 6 steps and the guard rules |
+| 2 | I need the client's actual words | `get_requests("M2")` | "Please add an Arabic version of the whole site..." (wrapped as client data) |
+| 3 | What does the contract say about languages? | `search_sow("Arabic version of the whole site")` | [C3] English only; any other language is quoted separately |
+| 4 | "Whole site" means every page, so how many pages? | `get_project_status()` | 5 pages: Home, Menu, About, Gallery, Contact |
+| 5 | Price it from the rate card, not myself | `estimate_cost("arabic_page", 5)` | 5 x 3 h x AED 200 = AED 3000 |
+| 6 | I have the clause, the price and the evidence | final answer | VERDICT: OUT OF SCOPE [C3], AED 3000; stop = goal_reached |
+
 ## 2. One bug, explained from the trace
 - **Symptom:** on M4 the answer was OUT OF SCOPE [C2], AED 440 (correct by luck), but the trace had no `get_project_status` call.
 - **Where I saw it:** `evidence/s20/before_after/m4_live_before.txt`, steps 1-5: get_requests, get_clause("C9"), search_sow, estimate_cost. No rounds lookup.
