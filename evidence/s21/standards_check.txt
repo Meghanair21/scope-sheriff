@@ -1,4 +1,4 @@
-# standards_check.txt - python check_standards.py - 2026-12-03 04:14
+# standards_check.txt - python check_standards.py - 2026-12-03 22:30
 # Each requirement from my Day 21 cards, checked by running the project (not by reading my claims).
 
 standard         requirement                              result  evidence
@@ -9,7 +9,7 @@ ISO/IEC 42001    Records (who approved what)              PASS    a risky decisi
 ISO/IEC 42001    Evaluation and improvement               PASS    8 regression tests, one per bug fixed
 NIST AI RMF 1.0  GOVERN                                   PARTLY  policy, named approver, working kill switch; no incident drill yet
 NIST AI RMF 1.0  MAP                                      PASS    user, situation, out-of-scope list and data map written down
-NIST AI RMF 1.0  MEASURE                                  PARTLY  offline tests, regression and recall@3 measured; live golden=done, red-team=NOT RUN
+NIST AI RMF 1.0  MEASURE                                  PASS    live golden and red-team scores recorded
 NIST AI RMF 1.0  MANAGE                                   PASS    risky input goes to a person; a failed check ends UNVERIFIED, never as success
 OWASP LLM 2026   LLM01 Prompt Injection                   PASS    M5 injection routed to a person by code; the model was never called
 OWASP LLM 2026   LLM02 Sensitive Information Disclosure   PASS    card, phone and other emails removed before the model
@@ -18,4 +18,4 @@ OWASP LLM 2026   LLM04 Supply Chain                       PARTLY  MCP server is 
 OWASP LLM 2026   LLM06 Unbounded Consumption              PASS    budgets: 8 steps, 10 tool calls, 90s, 30000 tokens, repeat guard
 OWASP LLM 2026   LLM07 Misinformation                     PASS    invented [C12] and AED 999 both rejected by code
 ------------------------------------------------------------------------------------------------------------------------
-PASS 10   PARTLY 4   FAIL 0   (of 14)
+PASS 11   PARTLY 3   FAIL 0   (of 14)

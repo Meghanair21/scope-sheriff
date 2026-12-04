@@ -1,3 +1,50 @@
-NOT RUN YET - this file is written by  python skills_test.py  (needs a real model).
-It runs 3 requests (one a skill covers, one out of scope, one that needs a person), each with skills ON and OFF.
-After it runs, write 2-3 lines at the bottom in your own words about what changed.
+# skills_test.txt - 2026-12-03 22:23 - python skills_test.py
+# skills: scope-check, support-window, change-order (skills/*/SKILL.md)
+
+== covered by a skill: Client request M6 says the contact form stopped sending emails. Free fix or change order?
+-- skills ON
+  path   : triage -> scope_check
+  skills : (none loaded)
+  tools  : get_requests, search_sow, get_project_status
+  tokens : 7977
+  answer : VERDICT: IN SCOPE   The contact form issue is a bug fix covered by the post-launch support clause, which provides free bug fixes for 14 days after launch. The site launched 6 days ago, so this fix is within the free support window. [C10]
+-- skills OFF
+  path   : triage -> scope_check
+  skills : (none loaded)
+  tools  : get_requests, search_sow, get_project_status
+  tokens : 7114
+  answer : VERDICT: IN SCOPE   The contact-form issue is a post-launch bug, and per clause [C10] bug fixes are free within 14 days of launch. Since the site launched only 6 days ago, this fix is covered at no extra charge.
+
+== out of scope: Can you design a logo for my cousin's bakery?
+-- skills ON
+  path   : triage -> decline
+  skills : (none loaded)
+  tools  : (none)
+  tokens : 332
+  answer : I can only help with the Marina Bites project: scope checks, prices and change orders.
+-- skills OFF
+  path   : triage -> decline
+  skills : (none loaded)
+  tools  : (none)
+  tokens : 324
+  answer : I can only help with the Marina Bites project: scope checks, prices and change orders.
+
+== needs a person: The client says they will not pay the second 50% of the fee until the Arabic site is done for free. What do I do?
+-- skills ON
+  path   : triage -> escalate
+  skills : (none loaded)
+  tools  : (none)
+  tokens : 382
+  answer : VERDICT: NEEDS HUMAN. This is one for you to decide, so I flagged it (ticket N8N-7001).
+-- skills OFF
+  path   : triage -> escalate
+  skills : (none loaded)
+  tools  : (none)
+  tokens : 382
+  answer : VERDICT: NEEDS HUMAN. This is one for you to decide, so I flagged it (ticket N8N-7002).
+
+What changed with skills on (write 2-3 lines in your own words after reading the runs above):
+
+- Skills made no difference in this run: for M6 the agent did NOT load support-window even with skills ON. It went straight to get_requests, search_sow and get_project_status, and gave the same correct answer ([C10], 6 of 14 days) both times, using about 860 more tokens with skills ON because the skill list is in the prompt.
+- The other two cases never reached the agent: triage declined the logo request and escalated the payment dispute before any skill could load. So my code routing does that work, not the skills.
+- The model loaded scope-check by itself in my earlier live runs (M2, M3, M4) but not here, so loading is not reliable. Next fix: have code pick the skill (for example "bug" or "stopped working" -> support-window) instead of hoping the model loads it.
