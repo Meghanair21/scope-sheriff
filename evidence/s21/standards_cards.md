@@ -1,6 +1,6 @@
 # Standards Card - Day 21
 Agentic AI Engineering | Individual task
-Name: ____________   Date: 3 December 2026
+Name: Megha Nair   Date: 3 December 2026
 Project: Scope Sheriff (checks client requests against a signed SOW, prices extra work, drafts change orders, sends only with a human yes)
 
 ## Card 1

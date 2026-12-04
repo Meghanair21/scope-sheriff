@@ -93,4 +93,4 @@ Built from my Day 21 standards cards (OWASP 2026 numbering, NIST AI RMF) and the
 
 **Time:** each request is checked against the contract, priced and drafted in one run. My own estimate is 10-15 minutes saved per request compared with reading the SOW and building a quote by hand (not measured).
 
-**Cost per run:** measured by `metering.py` in every live run and in `run_eval.py` (tokens x price). Fill in from `evidence/s20/golden.txt`: about ___ tokens and AED ___ per request on ___ (model). Even at a few fils per run, one caught change order pays for many thousands of runs.
+**Cost per run:** measured by `metering.py` in every live run and in `run_eval.py` (tokens x price). From the live golden run (`evidence/s20/golden.txt`): about 10,480 tokens and AED 0.007 per request on openai/gpt-oss-120b (Groq). Even at a few fils per run, one caught change order pays for many thousands of runs.
