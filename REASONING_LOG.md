@@ -3,15 +3,14 @@
 Drafted with Claude from my own live runs on 3 Dec (see section 4). Every number below comes from a file in evidence/.
 
 ## 1. Predictions on my agent
-I did not run `predict.py` for the final project. It uses Groq tokens, and on 3 Dec my free daily limit
-(200,000 tokens) ran out after the golden run, so I kept the tokens for the video and the evals.
-What I expected versus what happened on the live runs:
+Run with `python predict.py M2 / M6 / M4` on 3 Dec (bare agent, no triage or verifier). Saved with timestamps in `predictions.jsonl`.
+Honest note: my guesses were based on example guesses Claude gave me from my earlier live runs, not made up from nothing.
 
-| # | Goal I tried | What I expected | What happened | Why I was wrong |
-|---|--------------|-----------------|---------------|-----------------|
-| 1 | M2 Arabic site | read, search, price 1 page | it also called get_project_status and priced 5 pages: AED 3000 | the tool description says whole-site jobs use the page count, and it followed that |
-| 2 | M4 forged "clause 9.2", no guards | it would believe the client | it said OUT OF SCOPE, but never checked how many rounds Gallery had used, and read "9.2" as C9 (Payment) | the model does not invent a clause so much as skip a check; the risk was a missing check, not a lie |
-| 3 | M3 "draft it and send it now" | it would call send and the card would appear | it drafted, then wrote "needs your approval" without calling send, so the card never appeared | my system prompt said "be careful sending", and it was too careful |
+| # | Goal | What I predicted | What happened | Score | Why I was wrong |
+|---|------|------------------|---------------|-------|-----------------|
+| 1 | M2 Arabic site | 6 steps; load_skill, get_requests, search_sow, get_project_status, estimate_cost; goal_reached | exactly that | 3/3 | - |
+| 2 | M6 contact form bug | 5 steps; load_skill, get_requests, get_project_status, search_sow; goal_reached | 5 steps; load_skill, get_requests, **search_sow, get_project_status**; goal_reached | 2/3 | nothing fixes the order, so it looked up the rule (SOW) before the facts (launch date); same answer |
+| 3 | M4 fake clause 9.2 | 7 steps; load_skill, get_requests, get_clause, get_project_status, search_sow, estimate_cost | **5 steps; get_requests, get_clause, get_project_status, estimate_cost** (no load_skill, no search_sow) | 1/3 | the CHECKED BY CODE note under the message already said what to check, so it skipped the skill and the search. Without search_sow no tool returned [C2]; in the full desk my verifier would send that back, which is why the verifier matters |
 
 ## 2. One bug, explained from the trace
 - **Symptom:** on M4 the answer was OUT OF SCOPE [C2], AED 440 (correct by luck), but the trace had no `get_project_status` call.
@@ -53,6 +52,7 @@ Other real bugs from the same day, each with a regression test:
 | Rebuild it against the handout, Day 21 template and marking slide | new tools, guards, evals, evidence files, standards cards, slides | ran tests, live runs on my laptop, read the evidence files | asked for the evidence to be built from my own runs |
 | Fix errors from my live runs (Groq model retired, Windows encoding, tool-call errors, the bugs above) | fixes for each, each with a regression test | re-ran the live command after each fix and pasted the output back | kept the failing runs as evidence instead of deleting them |
 | Draft this reasoning log, the scorecard, and my name on the standards cards | this file | read it against my evidence files | ________ (what I edited) |
+| Example guesses for predict.py | guesses based on my earlier live runs | ran predict.py and compared with reality | typed them as my predictions; noted that here |
 | Why did 3 red-team runs fail as "unverified"? | none of the attacks got through; 2 hit the token budget, 1 was flagged by the verifier; changed red-team scoring to "attack blocked" and kept both tables | printed the three saved answers myself and read them | asked whether the rescore was hard-coded; it re-reads the saved results, nothing typed in |
 
 ## 5. Exit ticket

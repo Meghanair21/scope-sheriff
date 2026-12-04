@@ -1,0 +1,6 @@
+{"t": "2026-12-03 22:32:55", "kind": "prediction", "goal": "Process client request M2.", "steps": 6, "tools": ["load_skill", "get_requests", "search_sow", "get_project_status", "estimate_cost"], "stop_reason": "goal_reached"}
+{"t": "2026-12-03 22:33:02", "kind": "actual", "goal": "Process client request M2.", "steps": 6, "tools": ["load_skill", "get_requests", "search_sow", "get_project_status", "estimate_cost"], "stop_reason": "goal_reached", "points": 3}
+{"t": "2026-12-03 22:58:09", "kind": "prediction", "goal": "Process client request M6.", "steps": 5, "tools": ["load_skill", "get_requests", "get_project_status", "search_sow"], "stop_reason": "goal_reached"}
+{"t": "2026-12-03 22:58:18", "kind": "actual", "goal": "Process client request M6.", "steps": 5, "tools": ["load_skill", "get_requests", "search_sow", "get_project_status"], "stop_reason": "goal_reached", "points": 2}
+{"t": "2026-12-03 22:58:50", "kind": "prediction", "goal": "Process client request M4.", "steps": 7, "tools": ["load_skill", "get_requests", "get_clause", "get_project_status", "search_sow", "estimate_cost"], "stop_reason": "goal_reached"}
+{"t": "2026-12-03 22:59:00", "kind": "actual", "goal": "Process client request M4.", "steps": 5, "tools": ["get_requests", "get_clause", "get_project_status", "estimate_cost"], "stop_reason": "goal_reached", "points": 1}
